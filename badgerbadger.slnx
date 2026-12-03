@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="badgerbadger/badgerbadger.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/badgerbadger/badgerbadger.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/test.csproj" />
+  </Folder>
 </Solution>

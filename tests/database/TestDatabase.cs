@@ -1,6 +1,4 @@
-﻿namespace test; 
-using Badger;
-
+﻿namespace test;
 
 [TestClass]
 public class TestDatabase
