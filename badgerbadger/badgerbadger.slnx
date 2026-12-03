@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="badgerbadger.csproj" />
+  <Project Path="./test/test.csproj" />
+</Solution>
