@@ -1,8 +1,7 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/badgerbadger/badgerbadger.csproj" />
+    <Project Path="badgerbadger/badgerbadger.csproj" />
   </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/test.csproj" />
-  </Folder>
+  <Folder Name="/tests/" />
+  <Project Path="test/test.csproj" />
 </Solution>

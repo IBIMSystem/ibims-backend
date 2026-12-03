@@ -1,3 +1,4 @@
+using Badger;
 namespace test;
 
 [TestClass]
