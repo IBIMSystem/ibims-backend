@@ -20,14 +20,15 @@ public class MockDb : DbContext
     {
         var folder = Environment.SpecialFolder.LocalApplicationData;
         var path = Environment.GetFolderPath(folder);
-        DbPath = System.IO.Path.Join(path, "test.db");
+        var badgerPath = System.IO.Path.Join(path, "BadgerBadger");
+        System.IO.Directory.CreateDirectory(badgerPath);
+        DbPath = System.IO.Path.Join(badgerPath, "test.db");
         Console.WriteLine($"Database ist unter: {DbPath}");
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlite($"Data Source={DbPath}");
-        base.OnConfiguring(optionsBuilder);
-        
+        base.OnConfiguring(optionsBuilder);  
     }
 }
