@@ -1,0 +1,40 @@
+name: .NET Comprehensive testing
+run-name: ${{ github.actor }} is running comprehensive tests on the backend
+on:
+    pull_request:
+        branches: ["main"]
+jobs:
+    Windows-Tests:
+        runs-on: windows-latest
+        strategy:
+            matrix:
+                dotnet-version: ['10.x']
+        steps:
+            - uses: actions/checkout@v7
+            - name: Setup dotnet ${{ matrix.dotnet-version }}
+              uses: actions/setup-dotnet@v6
+              with:
+                dotnet-version: ${{ matrix.dotnet-version }}
+            - name: Display dotnet version
+              run: dotnet --version
+            - name: Install dependencies
+              run: dotnet restore
+            - name: Run Tests
+              run: dotnet test
+    Linux-Tests:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                dotnet-version: ['10.x']
+        steps:
+            - uses: actions/checkout@v7
+            - name: Setup dotnet ${{ matrix.dotnet-version }}
+              uses: actions/setup-dotnet@v6
+              with:
+                dotnet-version: ${{ matrix.dotnet-version }}
+            - name: Display dotnet version
+              run: dotnet --version
+            - name: Install dependencies
+              run: dotnet restore
+            - name: Run Tests
+              run: dotnet test
