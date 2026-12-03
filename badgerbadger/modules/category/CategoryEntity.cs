@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Badger;
 
-[Table("Category")]
+[Table("categorys")]
 public class CategoryEntity : IOrmObject
 {
     public int Id { get; set; }

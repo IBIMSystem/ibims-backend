@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 namespace Badger;
+
+[Table("otps")]
 public class OTPEntity : IOrmObject
 {
     public required int Id { get; set; }

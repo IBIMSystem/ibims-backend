@@ -1,9 +1,10 @@
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace Badger;
 
-[Table("Audit")]
+[Table("audits")]
 public class AuditEntity : IOrmObject
 {
     public int Id { get; set; }

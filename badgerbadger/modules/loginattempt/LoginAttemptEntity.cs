@@ -1,6 +1,8 @@
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 namespace Badger;
-[Table("LoginAttempt")]
+
+[Table("loginattempts")]
 public class LoginAttemptEntity : IOrmObject
 {
     public required int Id { get; set; }

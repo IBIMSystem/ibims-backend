@@ -3,6 +3,8 @@ namespace Badger;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
+
+[Table("sessions")]
 public class SessionEntity : IOrmObject
 {
     public int Id { get; set; }

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 namespace Badger;
 
-[Table("Item")]
+[Table("items")]
 public class ItemEntity : IOrmObject
 {
     public required int Id { get; set; }

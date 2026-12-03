@@ -1,7 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 namespace Badger;
-[Table("Department")]
+
+[Table("departments")]
 public class DepartmentEntity : IOrmObject
 {
     public int Id { get; set; }
