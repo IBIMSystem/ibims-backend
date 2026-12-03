@@ -3,6 +3,6 @@
     <Project Path="src/badgerbadger/badgerbadger.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/test.csproj" />
+    <Project Path="tests/tests.csproj" />
   </Folder>
 </Solution>
