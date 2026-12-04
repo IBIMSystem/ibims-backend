@@ -1,4 +1,6 @@
-namespace test;
+namespace tests;
+
+using Badger;
 
 [TestClass]
 public class TestUserService
