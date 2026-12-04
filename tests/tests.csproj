@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\badgerbadger\badgerbadger.csproj" />
+    <ProjectReference Include="..\src\IBIMS\IBIMS.csproj" />
   </ItemGroup>
 
 </Project>
