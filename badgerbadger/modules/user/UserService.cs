@@ -22,6 +22,17 @@ public class UserService : IService<UserEntity>
         };
         return await CreateAsync(user);
     }
-
+    public async virtual Task<bool> Contains(string Email)
+    {
+        return await Query().SingleOrDefaultAsync(u => u.Email == Email) != null;
+    }
+    public async Task<UserEntity?> GetUserByMailAsync(string Email)
+    {
+        var user = await this.db.Users.SingleOrDefaultAsync(
+            u => u.Email == Email
+        );
+        Console.WriteLine($"No user found with mail {Email}");
+        return user;
+    }
 
 }
