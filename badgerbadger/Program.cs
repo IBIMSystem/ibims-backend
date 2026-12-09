@@ -1,4 +1,5 @@
 using Badger;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 [assembly: ApiController]
 
@@ -16,6 +17,42 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultForbidScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+})
+.AddCookie();
+
+
+
+var db = new MockDb();
+
+db.Database.EnsureCreated();
+var userservice = new UserService(db);
+var secure = new VerySecure();
+
+builder.Services.AddKeyedSingleton<UserService>("userservice",userservice);
+builder.Services.AddKeyedSingleton<VerySecure>("secureservice",secure);
+builder.Services.AddTransient<Badger.AuthMittelware>();
+
+var UserEntity = new UserEntity()
+{
+  Email="test@mail.com",
+  Name="testname",
+  PW_Hash=secure.HashPassword("testname","Passwort"),
+  Role=Role.User
+};
+
+if (! await userservice.Contains(UserEntity.Email))
+{
+    Console.WriteLine("Test user Does not exist!");
+    await userservice.CreateAsync(UserEntity);
+}
+
+
+
 
 var app = builder.Build();
 if (app.Environment.IsDevelopment())
@@ -25,10 +62,6 @@ if (app.Environment.IsDevelopment())
 }
 
 
-using (var context = new MockDb())
-{
-    context.Database.EnsureCreated();
-}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -36,32 +69,12 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
 app.MapControllers();
-
-
-app.MapGet("/weatherforecast", () =>
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/api"), appbuilder =>
 {
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    appbuilder.UseMiddleware<AuthMittelware>();
+});
+
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

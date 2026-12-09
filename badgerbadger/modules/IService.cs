@@ -6,22 +6,30 @@ namespace Badger;
 
 public abstract class IService<TEntity> where TEntity : IOrmObject
 {
+
     protected MockDb db;
     public IService(MockDb db)
     {
         this.db = db;
+        
     }
 
     public async virtual Task<TEntity> CreateAsync(TEntity obj)
     {
         //var db = new MockDb();
+        
         db.Add(obj);
         await db.SaveChangesAsync();
         return obj;
     }
     public async virtual Task<bool> Contains(TEntity obj)
     {
-        return await Query().SingleAsync(u => u.Id == obj.Id) != null;
+        return await Query().SingleOrDefaultAsync(u => u.Id == obj.Id) != null;
+    }
+    
+    public async virtual Task<bool> Contains(int id)
+    {
+        return await Query().SingleOrDefaultAsync(u => u.Id == id) != null;
     }
 
     public async virtual Task<bool> UpdateAsync(TEntity obj)
