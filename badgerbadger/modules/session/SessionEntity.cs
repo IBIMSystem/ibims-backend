@@ -11,6 +11,6 @@ public class SessionEntity : IOrmObject
     [MaxLength(64), NotNull] public required string SessionToken { get; set; }
     [NotNull] public required DateTime LoginTimestamp { get; set; }
     public required DateTime LogoutTimestamp { get; set; }
-    [NotNull]
+
     [ForeignKey("User.Id"), NotNull] public required int UserId { get; set; }
 }

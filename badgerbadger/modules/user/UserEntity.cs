@@ -1,9 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.EntityFrameworkCore;
 namespace Badger;
 
 [Table("user")]
+[Index(nameof(Email), IsUnique = true)]
 public class UserEntity : IOrmObject
 {
     public int Id { get; set; }
