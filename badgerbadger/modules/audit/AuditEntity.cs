@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 
 namespace Badger;
@@ -9,6 +10,7 @@ public class AuditEntity : IOrmObject
 {
     public int Id { get; set; }
     public required DateTime Timestamp { get; set; }
+    [NotNull]
     public required RequestAction Action { get; set; }
     public required int TargetId { get; set; }
     public required string TargetValue { get; set; }
