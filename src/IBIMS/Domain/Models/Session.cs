@@ -13,10 +13,12 @@ public class Session
     public int Id { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 2, TypeName = "char(64)")]
     public string Token { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 3, TypeName = "datetime")]
     public DateTime LoginTime { get; set; }
 
@@ -24,6 +26,7 @@ public class Session
     public DateTime LogoutTime { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 5, TypeName = "int")]    
     public User User { get; set; }
 }

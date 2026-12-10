@@ -13,18 +13,22 @@ public class User
     public int Id { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 2, TypeName = "varchar(80)")]
     public string Name { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 3, TypeName = "varchar(100)")]
     public string Email { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 4, TypeName = "varchar(255)")]
     public string PasswordHash { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 5, TypeName = "enum('Administrator', 'User')")]
     public RoleEnum Role { get; set; } = RoleEnum.User;
 

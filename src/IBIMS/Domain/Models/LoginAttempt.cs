@@ -13,10 +13,12 @@ public class LoginAttempt
     public int Id { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 2, TypeName = "datetime")]
     public DateTime AttemptTime { get; set; }
     
     [NotNull]
+    [Required]
     [Column(Order = 3, TypeName = "int")]
     public User? User { get; set; }
 }

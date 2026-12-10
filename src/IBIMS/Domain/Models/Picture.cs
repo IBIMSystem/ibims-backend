@@ -12,6 +12,7 @@ public class Picture
     public int Id { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 2, TypeName = "text")]
     public string Location { get; set; }
 }
