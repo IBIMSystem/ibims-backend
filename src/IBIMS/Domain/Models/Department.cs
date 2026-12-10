@@ -13,6 +13,7 @@ public class Department
     public int Id { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 2, TypeName = "varchar(100)")]
     public string Name { get; set; }
     

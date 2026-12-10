@@ -14,10 +14,12 @@ public class Item
     public int Id { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 2, TypeName = "varchar(100)")]
     public string Name { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 3, TypeName = "varchar(100)")]
     public string ProductNumber { get; set; }
 
@@ -28,26 +30,32 @@ public class Item
     public string PlaceNumber { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 6, TypeName = "date")]
     public DateTime ObtainingDate { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 7, TypeName = "enum('Broken', 'InStock', 'NotToBeFound', 'NotAvailable')")]
     public StateEnum State { get; set; } = StateEnum.InStock;
 
     [NotNull]
+    [Required]
     [Column(Order = 8, TypeName = "boolean")]
     public bool IsDeleted { get; set; } = false;
     
     [NotNull]
+    [Required]
     [Column(Order = 9, TypeName = "int")]
     public Department? Department { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 10, TypeName = "int")]
     public Category? Category { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 11, TypeName = "int")]
     public Picture? Picture { get; set; }
 }

@@ -13,10 +13,12 @@ public class Category
     public int Id { get; set; }
 
     [NotNull]
+    [Required]
     [Column(Order = 2, TypeName = "varchar(100)")]
     public string Name { get; set; }
 
     [NotNull]
+    [Required]
     [ForeignKey("Departments.Id")]
     [Column(Order = 3, TypeName = "int")]    
     public Department Department { get; set; }
