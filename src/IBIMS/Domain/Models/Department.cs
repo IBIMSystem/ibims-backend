@@ -19,3 +19,5 @@ public class Department
     public List<Category> Categories { get; set; } = new();
     public List<Item> Items { get; set; } = new();
 }
+
+public record DepartmentDto(int id, string name, List<Category> Categories, List<Item> items);

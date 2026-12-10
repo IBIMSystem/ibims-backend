@@ -15,3 +15,5 @@ public class Picture
     [Column(Order = 2, TypeName = "text")]
     public string Location { get; set; }
 }
+
+public record PictureDto(int id, string location);

@@ -27,3 +27,5 @@ public class Session
     [Column(Order = 5, TypeName = "int")]    
     public User User { get; set; }
 }
+
+public record SessionDto(int id, string token, DateTime login_time, DateTime logout_time, UserDto user);

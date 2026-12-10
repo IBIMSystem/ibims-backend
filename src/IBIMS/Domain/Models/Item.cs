@@ -51,3 +51,5 @@ public class Item
     [Column(Order = 11, TypeName = "int")]
     public Picture? Picture { get; set; }
 }
+
+public record ItemDto(int id, string name, string product_number, string? room_number, string? place_number, DateTime obtaining_date, StateEnum state, DepartmentDto? department, CategoryDto? category, PictureDto? picture);
