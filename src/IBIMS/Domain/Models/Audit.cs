@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
@@ -29,3 +30,5 @@ public class Audit
     [Column(Order = 4, TypeName = "int")]
     public User User { get; set; }
 }
+
+public record AuditDto(int id, ActionEnum action, int target, string targetValues, User user, DateTime issuedAt);

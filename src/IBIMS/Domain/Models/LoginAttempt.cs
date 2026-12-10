@@ -20,3 +20,5 @@ public class LoginAttempt
     [Column(Order = 3, TypeName = "int")]
     public User? User { get; set; }
 }
+
+public record LoginAttemptDto(int id, DateTime attempt_time, UserDto user);

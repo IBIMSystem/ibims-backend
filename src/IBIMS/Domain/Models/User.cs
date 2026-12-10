@@ -37,3 +37,5 @@ public class User
     public List<Session> SessionLog { get; set; } = new();
     public List<LoginAttempt> LoginAttempts { get; set; } = new();
 }
+
+public record UserDto(int id, string name, string email, RoleEnum role, DepartmentDto department, PictureDto picture, List<Audit> audit_log);

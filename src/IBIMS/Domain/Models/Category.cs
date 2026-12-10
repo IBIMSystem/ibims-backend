@@ -22,3 +22,5 @@ public class Category
     public Department Department { get; set; }
     public List<Item> Items { get; set; } = new();
 }
+
+public record CategoryDto(int id, string name, Department Department, List<Item> items);
