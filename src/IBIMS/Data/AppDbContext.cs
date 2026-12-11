@@ -4,8 +4,10 @@ using System;
 using IBIMS.Domain;
 using Microsoft.EntityFrameworkCore;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext
+public class AppDbContext : DbContext
 {
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base (options) {}
+    public AppDbContext() {}
     public DbSet<Department> Departments { get; set; }
     public DbSet<Category> Categories { get; set; }
     public DbSet<Item> Items { get; set; }
@@ -18,6 +20,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (optionsBuilder.IsConfigured) return;
+        EnvReader.Load(".env");
+
         var host = Environment.GetEnvironmentVariable("IBIMS_DB_HOST");
         var port = Environment.GetEnvironmentVariable("IBIMS_DB_PORT");
         var username = Environment.GetEnvironmentVariable("IBIMS_DB_USER");

@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using IBIMS.Data;
+using IBIMS.Domain;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -22,5 +23,11 @@ public class DepartmentsController : ControllerBase
     public ActionResult<string> GetDepartments()
     {
         return "Hallo";
+    }
+
+    [HttpPost]
+    public ActionResult<DepartmentDto> Create(DepartmentDto department)
+    {
+        return department;
     }
 }

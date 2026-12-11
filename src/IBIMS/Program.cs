@@ -1,3 +1,5 @@
+using System;
+using IBIMS.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -9,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
+builder.Services.AddDbContext<AppDbContext>();
 
 var app = builder.Build();
 
@@ -23,6 +26,13 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseRouting();
+
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/api/departments"), appBuilder =>
+{
+    appBuilder.UseMiddleware<AuthMiddleware>();
+});
 
 app.MapControllers();
 
