@@ -2,7 +2,7 @@ name: .NET Comprehensive testing
 run-name: ${{ github.actor }} is running comprehensive tests on the backend
 on:
     pull_request:
-        branches: ["main"]
+        branches: ["main", "dev-main"]
 jobs:
     Windows-Tests:
         runs-on: windows-latest

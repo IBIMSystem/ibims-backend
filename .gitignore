@@ -146,3 +146,8 @@ $RECYCLE.BIN/
 .DS_Store
 
 _NCrunch*
+
+.env
+.env.*
+.env*.local
+msbuild.binlog
