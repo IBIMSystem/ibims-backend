@@ -13,6 +13,8 @@
 *.aux
 *.fls
 *.fdb_latexmk
+.idea/
+.vscode/
 
 # Build results
 
@@ -144,3 +146,8 @@ $RECYCLE.BIN/
 .DS_Store
 
 _NCrunch*
+
+.env
+.env.*
+.env*.local
+msbuild.binlog

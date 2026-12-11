@@ -1,6 +1,0 @@
-@badgerbadger_HostAddress = http://localhost:5154
-
-GET {{badgerbadger_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
