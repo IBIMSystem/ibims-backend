@@ -2,11 +2,11 @@
 
 using Badger;
 
-public class SessionService : IService<SessionEntity>
+public class SessionRepo : IRepository<SessionEntity>
 {
-    public SessionService(MockDb db) : base(db)
+    public SessionRepo() : base()
     {
-        this.db=db;
+        
     }
 
     public async Task<SessionEntity> CreateAsync(string SessionToken,DateTime LoginStamp,DateTime LogoutStamp,int UserId)

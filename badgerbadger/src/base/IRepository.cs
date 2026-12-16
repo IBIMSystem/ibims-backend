@@ -4,20 +4,17 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Badger;
 
-public abstract class IService<TEntity> where TEntity : IOrmObject
+public abstract class IRepository<TEntity> where TEntity : IOrmObject
 {
 
     protected MockDb db;
-    public IService(MockDb db)
+    public IRepository()
     {
-        this.db = db;
-        
+        this.db = DataBaseFactory.GetMockDb();
     }
 
     public async virtual Task<TEntity> CreateAsync(TEntity obj)
     {
-        //var db = new MockDb();
-        
         db.Add(obj);
         await db.SaveChangesAsync();
         return obj;
@@ -26,7 +23,6 @@ public abstract class IService<TEntity> where TEntity : IOrmObject
     {
         return await Query().SingleOrDefaultAsync(u => u.Id == obj.Id) != null;
     }
-    
     public async virtual Task<bool> Contains(int id)
     {
         return await Query().SingleOrDefaultAsync(u => u.Id == id) != null;
@@ -42,7 +38,7 @@ public abstract class IService<TEntity> where TEntity : IOrmObject
     public async virtual Task<bool> DeleteAsync(int id)
     {
         //var db = new MockDb();
-        var obj = await Query().SingleAsync(
+        var obj = await Query().FirstOrDefaultAsync(
             u => u.Id == id
         );
         if (obj == null)
@@ -76,14 +72,9 @@ public abstract class IService<TEntity> where TEntity : IOrmObject
 
     public async virtual Task<TEntity?> GetAsync(int id)
     {
-        var result = await Query().FirstOrDefaultAsync(
+        return await Query().FirstOrDefaultAsync(
             u => u.Id == id
         );
-        if (result != null)
-        {
-            return (TEntity)result;
-        }
-        return null;
     }
 
 }

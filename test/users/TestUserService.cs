@@ -16,7 +16,7 @@ public class TestUserService
             db.Add(department);
 
 
-            var service = new UserService(db);
+            var service = new UserRepository();
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
@@ -43,7 +43,7 @@ public class TestUserService
             db.Add(department);
 
 
-            var service = new UserService(db);
+            var service = new UserRepository();
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
@@ -73,7 +73,7 @@ public class TestUserService
             await db.SaveChangesAsync();
 
 
-            var service = new UserService(db);
+            var service = new UserRepository();
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
@@ -102,7 +102,7 @@ public class TestUserService
             await db.SaveChangesAsync();
 
 
-            var service = new UserService(db);
+            var service = new UserRepository();
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
@@ -128,7 +128,7 @@ public class TestUserService
             await db.SaveChangesAsync();
 
 
-            var service = new UserService(db);
+            var service = new UserRepository();
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",

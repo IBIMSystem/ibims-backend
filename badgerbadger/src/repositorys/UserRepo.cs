@@ -3,11 +3,10 @@
 using Microsoft.EntityFrameworkCore;
 using Badger;
 
-public class UserService : IService<UserEntity>
+public class UserRepository : IRepository<UserEntity>
 {
-    public UserService(MockDb db) : base(db)
+    public UserRepository() : base()
     {
-        this.db = db;
     }
 
     public async Task<UserEntity> CreateAsync(string Name, string Email, string Password, Role role, int department)

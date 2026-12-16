@@ -4,11 +4,11 @@
 using Badger;
 using Microsoft.EntityFrameworkCore;
 
-public class DepartmentService : IService<DepartmentEntity>
+public class DepartmentRepo : IRepository<DepartmentEntity>
 {
-    public DepartmentService(MockDb db) : base(db)
+    public DepartmentRepo() : base()
     {
-        this.db=db;
+        
     }
 
     public async Task<DepartmentEntity> CreateAsync(string Name)
@@ -27,15 +27,11 @@ public class DepartmentService : IService<DepartmentEntity>
         return obj;
     }
 
-    public async override Task<bool> UpdateAsync(DepartmentEntity obj)
-    {
-        throw new NotImplementedException();
-    }
 
     public async override Task<bool> DeleteAsync(int id)
     {
         using var db = new MockDb();
-        var depart = await db.Departments.SingleAsync(
+        var depart = await db.Departments.SingleOrDefaultAsync(
             d => d.Id == id
         );
         if (depart == null)
@@ -46,10 +42,10 @@ public class DepartmentService : IService<DepartmentEntity>
         return true;
     }
 
-    public async override Task<DepartmentEntity> GetAsync(int id)
+    public async override Task<DepartmentEntity?> GetAsync(int id)
     {
         using var db = new MockDb();
-        var depart = await db.Departments.SingleAsync(
+        var depart = await db.Departments.SingleOrDefaultAsync(
             d => d.Id == id
         );
         return depart;

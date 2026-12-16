@@ -21,9 +21,9 @@ public class VerySecure
         signingCredentials = new(asymmetricSecurityKey,SecurityAlgorithms.HmacSha512);
     }
 
-    public string HashPassword(string name, string password)
+    public string HashPassword(string email, string password)
     {
-        return hasher.HashPassword(name, password);
+        return hasher.HashPassword(email, password);
     }
     public bool ValidatePassword(string name, string hash, string password)
     {

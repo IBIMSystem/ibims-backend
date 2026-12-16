@@ -16,6 +16,11 @@ public class AuthMittelware : IMiddleware
         bool erg = context.Request.Cookies.TryGetValue("Authorization", out user_id);
         if (erg == false || user_id == null)
         {
+            if(context.Request.Path == "/api/v1/user/login")
+            {
+                await next(context);
+                return;
+            }
             Console.WriteLine("Cant authenticate User");
             await context.Response.WriteAsync("NO Authorize");
             return;
@@ -27,6 +32,5 @@ public class AuthMittelware : IMiddleware
             await next(context);
             return;
         }
-        //var user = await UserService.GetAsync(int.Parse(user_id));
     }
 }

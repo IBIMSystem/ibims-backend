@@ -1,0 +1,78 @@
+
+using Badger;
+using Org.BouncyCastle.Ocsp;
+
+public class UserService
+{
+    private UserRepository userRepository;
+    private VerySecure verySecure;
+    public UserRepository UserRepository => this.userRepository;
+    public UserService()
+    {
+        this.userRepository = new UserRepository();
+        verySecure = new();
+    }
+    public async Task<UserResponse?> GetUser(int? id)
+    {
+        if (id == null) return null;
+        var user = await userRepository.GetAsync(id ?? -1);
+        if (user != null)
+        {
+            return new UserResponse
+            {
+                Name = user.Name,
+                Email = user.Email,
+                Id = user.Id,
+                DepartmentId = user.DepartmentId,
+                Role = user.Role
+            };
+        }
+        return null;
+    }
+    public static UserResponse MapUserToResponse(UserEntity userEntity)
+    {
+        return new UserResponse()
+        {
+            Name = userEntity.Name,
+            Email = userEntity.Email,
+            Id = userEntity.Id,
+            DepartmentId = userEntity.DepartmentId,
+            Role = userEntity.Role
+        };
+    }
+    public async Task<UserResponse?> CreateUser(UserRegistrationRequest request)
+    {
+        if (await userRepository.Contains(request.Email))
+        {
+            return null;
+        }
+        var user = userRepository.CreateAsync(
+            Name: request.Name,
+            Password: verySecure.HashPassword(request.Email, request.Password),
+            Email: request.Email,
+            role: request.Role,
+            department: request.DepartmentId
+            );
+        return await GetUser(user.Id);
+    }
+    public async Task<UserResponse> UpdateUser(UserUpdateRequest request, int id)
+    {
+        var user = await userRepository.GetAsync(id);
+        if (user == null)
+        {
+            throw new Exception("Does not contain user");
+        }
+        if (request.DepartmentId != null) user.DepartmentId = request.DepartmentId;
+        if (request.Name != null) user.Name = request.Name;
+        string mail = request.Email ?? user.Email;
+        if (request.Email != null && !await userRepository.Contains(mail)) user.Email = mail;
+        if (request.Password != null) user.PW_Hash = verySecure.HashPassword(mail, request.Password);
+        if (request.DepartmentId != null) user.DepartmentId = request.DepartmentId;
+        if (request.Role != null) user.Role = request.Role.Value;
+        await userRepository.UpdateAsync(user);
+        return MapUserToResponse(user);
+    }
+
+    
+
+}

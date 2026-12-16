@@ -1,4 +1,4 @@
-public class UserResponse
+public class UserResponse : BaseResponse
 {
     public int Id { get; set; }
     public required string Name { get; set; }

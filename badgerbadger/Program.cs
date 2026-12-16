@@ -30,10 +30,11 @@ builder.Services.AddAuthentication(options =>
 var db = new MockDb();
 
 db.Database.EnsureCreated();
-var userservice = new UserService(db);
+var userservice = new UserService();
 var secure = new VerySecure();
 
 builder.Services.AddKeyedSingleton<UserService>("userservice",userservice);
+builder.Services.AddKeyedSingleton<CategoryService>("categoryservice",new CategoryService());
 builder.Services.AddKeyedSingleton<VerySecure>("secureservice",secure);
 builder.Services.AddTransient<Badger.AuthMittelware>();
 
@@ -45,10 +46,10 @@ var UserEntity = new UserEntity()
   Role=Role.User
 };
 
-if (! await userservice.Contains(UserEntity.Email))
+if (! await userservice.UserRepository.Contains(UserEntity.Email))
 {
     Console.WriteLine("Test user Does not exist!");
-    await userservice.CreateAsync(UserEntity);
+    await userservice.UserRepository.CreateAsync(UserEntity);
 }
 
 

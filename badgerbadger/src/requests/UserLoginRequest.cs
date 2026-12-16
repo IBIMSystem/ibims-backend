@@ -1,5 +1,5 @@
 
-public record UserLoginRequest
+public class UserLoginRequest : BaseRequest
 {
     public string Email { get; set; }
     public string Password { get; set; }
