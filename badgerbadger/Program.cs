@@ -1,6 +1,7 @@
 using Badger;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 [assembly: ApiController]
 
@@ -26,7 +27,7 @@ builder.Services.AddAuthentication(options =>
 if (builder.Environment.IsEnvironment("Testing"))
 {
     Console.WriteLine("Using In Memory db for testing");
-    builder.Services.AddDbContextFactory<MockDb>(options =>
+    builder.Services.AddDbContext<MockDb>(options =>
     {
         options.UseInMemoryDatabase("Data Source=:Memory");
     });
@@ -34,16 +35,19 @@ if (builder.Environment.IsEnvironment("Testing"))
 else
 {
     Console.WriteLine($"Using Sqlite db");
-    builder.Services.AddDbContextFactory<MockDb>(options =>
+    var dbpath = System.IO.Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"test.db");
+    var sqlbuilder = new SqliteConnectionStringBuilder();
+    sqlbuilder.DataSource = dbpath;
+    builder.Services.AddDbContext<MockDb>(options =>
     {
-        options.UseSqlite(MockDb.DbPath);
+        options.UseSqlite(sqlbuilder.ConnectionString);
     });
 }
 
 
 
 
-//builder.Services.AddScoped<MockDb>();
+builder.Services.AddScoped<MockDb>();
 
 builder.Services.AddScoped<CategoryRepo>();
 builder.Services.AddScoped<CategoryService>();
@@ -74,7 +78,8 @@ if (app.Environment.IsDevelopment())
 }
 if (!builder.Environment.IsEnvironment("Testing"))
 {
-    var db = app.Services.GetRequiredService<MockDb>();
+    var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<MockDb>();
     db.Database.Migrate();
 
 }

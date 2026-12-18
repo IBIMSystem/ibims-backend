@@ -11,7 +11,7 @@ public static class UserTestData
     {
         BaseAddress=new Uri("http://127.0.0.1:5000")
     };
-    public static UserRegistrationRequest registrationRequest => new UserRegistrationRequest() { Email = Email, Password = Password ,Role = Role.User};
+    public static UserRegistrationRequest registrationRequest => new UserRegistrationRequest() { Email = Email, Password = Password ,Role = Role.User,Name=Name};
     public static UserEntity userEntity => new UserEntity()
     {
         Name = Name,

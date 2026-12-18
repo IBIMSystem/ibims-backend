@@ -44,7 +44,7 @@ public class UserRouter : ControllerBase
     }
 
     [HttpPost]
-    [Route("/login")]
+    [Route("/api/v1/user/login")]
     [DefaultStatusCode(200)]
     async public Task<IActionResult> Login(UserLoginRequest loginRequest)
     {
@@ -65,7 +65,7 @@ public class UserRouter : ControllerBase
         return Forbid();
     }
 
-    [Route("/register")]
+    [Route("/api/v1/user/register")]
     [DefaultStatusCode(201)]
     [HttpPost]
     async public Task<IActionResult> Register(UserRegistrationRequest request)
@@ -82,7 +82,6 @@ public class UserRouter : ControllerBase
         }
         else
         {
-            throw new Exception("Error could not create user");
             Console.WriteLine("Error could not create user");
             return Forbid("Error could not create user");
         }
@@ -110,7 +109,10 @@ public class UserRouter : ControllerBase
     [DefaultStatusCode(204)]
     async public Task<IActionResult> Delete(int user)
     {
-        await UserService.UserRepository.DeleteAsync(user);
-        return NoContent();
+        if (await UserService.UserRepository.DeleteAsync(user))
+        {
+            return NoContent();
+        }
+        return Forbid();
     }
 }

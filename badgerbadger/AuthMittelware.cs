@@ -18,7 +18,7 @@ public class AuthMittelware : IMiddleware
         bool erg = context.Request.Cookies.TryGetValue("Authorization", out user_id);
         if (erg == false || user_id == null)
         {
-            if (context.Request.Path == "/api/v1/user/login" || context.Request.Path == "/api/v1/user/register")
+            if (context.Request.Path == "/api/v1/user/login" || context.Request.Path == "/api/v1/user/register" || context.Request.Path == "/swagger/v1/swagger.json")
             {
                 Console.WriteLine($"Public Path Accessed: {context.Request.Path}");
                 await next(context);

@@ -13,12 +13,6 @@ public class MockDb : DbContext
     public DbSet<SessionEntity> Sessions { get; set; }
     public DbSet<UserEntity> Users { get; set; }
 
-
-    public static string DbPath => System.IO.Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"test.db");
-
-    //public static string DbPath => "Memory";
-    
-
     public MockDb(DbContextOptions options) : base(options)
     {
         
