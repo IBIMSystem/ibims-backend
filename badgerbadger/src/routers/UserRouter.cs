@@ -59,7 +59,7 @@ public class UserRouter : ControllerBase
         {
             Console.WriteLine("Validated Cookie");
             Response.Cookies.Append("Authorization", VerySecure.MakeNewJwtToken(user));
-            return Accepted();
+            return Ok();
         }
         Console.WriteLine("User is null");
         return Forbid();
@@ -73,7 +73,7 @@ public class UserRouter : ControllerBase
         if (await UserService.UserRepository.Contains(request.Email))
         {
             Console.WriteLine($"User existiert bereits {request.Email}");
-            return Forbid("User existiert bereits");
+            return Forbid();
         }
         var user = await UserService.CreateUser(request);
         if (user != null)
@@ -83,14 +83,14 @@ public class UserRouter : ControllerBase
         else
         {
             Console.WriteLine("Error could not create user");
-            return Forbid("Error could not create user");
+            return Forbid();
         }
 
     }
 
     [HttpPatch]
     [DefaultStatusCode(200)]
-    async public Task<UserResponse?> UpdateUser(UserUpdateRequest updateRequest)
+    async public Task<IActionResult> UpdateUser(UserUpdateRequest updateRequest)
     {
         string? sub = null;
         string? email = null;
@@ -98,10 +98,10 @@ public class UserRouter : ControllerBase
         var isdecoded = VerySecure.DecodeJwtToken(HttpContext, out sub, out email, out name);
         if (!isdecoded || sub == null)
         {
-            return null;
+            return Forbid();
         }
-
-        return await UserService.UpdateUser(updateRequest, int.Parse(sub));
+        var updatet =  await UserService.UpdateUser(updateRequest, int.Parse(sub));
+        return Ok(updatet);
     }
 
     [HttpDelete]

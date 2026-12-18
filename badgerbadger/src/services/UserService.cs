@@ -20,7 +20,7 @@ public class UserService
     public async Task<UserResponse?> GetUser(int? id)
     {
         if (id == null) return null;
-        var user = await userRepository.GetAsync(id ?? -1);
+        var user = await userRepository.GetAsync((int)id);
         if (user != null)
         {
             return new UserResponse
@@ -76,7 +76,11 @@ public class UserService
         if (request.Password != null) user.PW_Hash = verySecure.HashPassword(mail, request.Password);
         if (request.DepartmentId != null) user.DepartmentId = request.DepartmentId;
         if (request.Role != null) user.Role = request.Role.Value;
-        await userRepository.UpdateAsync(user);
+        var result = await userRepository.UpdateAsync(user);
+        if (!result)
+        {
+            throw new Exception($"Could not update User: request: {request.ToString()}, User: {user.ToString()}");
+        }
         return MapUserToResponse(user);
     }
 

@@ -1,3 +1,4 @@
+namespace Badger.Middleware;
 public class ErrorMiddleware : IMiddleware
 {
     public async Task InvokeAsync(HttpContext context, RequestDelegate next)

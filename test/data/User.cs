@@ -20,4 +20,6 @@ public static class UserTestData
         Role = Role.User,
         Id = 0
     };
+    public static UserUpdateRequest UserUpdateRequest => new UserUpdateRequest(){Email=Email,Name=Name,Role=Role.Admin};
+    public static UserLoginRequest UserLoginRequest => new UserLoginRequest(){Email=Email,Password=Password};
 }

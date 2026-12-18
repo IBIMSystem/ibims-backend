@@ -42,11 +42,12 @@ public class TestUserService : TestBase
             });
             user.Name = "Benderriss";
             await service.UpdateAsync(user);
-
-            Assert.AreEqual("Benderriss", user.Name);
-            Assert.AreEqual("test@email.com", user.Email);
-            Assert.AreEqual("Very Secure", user.PW_Hash);
-            Assert.AreEqual(Role.User, user.Role);
+            var ormuser = await service.GetAsync(user.Id);
+            Assert.IsNotNull(ormuser);
+            Assert.AreEqual("Benderriss", ormuser.Name);
+            Assert.AreEqual("test@email.com", ormuser.Email);
+            Assert.AreEqual("Very Secure", ormuser.PW_Hash);
+            Assert.AreEqual(Role.User, ormuser.Role);
         }
     }
 
@@ -113,6 +114,4 @@ public class TestUserService : TestBase
             Assert.AreNotEqual(null, found);
         }
     }
-
-
 }

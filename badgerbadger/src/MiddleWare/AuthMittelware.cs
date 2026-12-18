@@ -1,7 +1,7 @@
 
 using Microsoft.AspNetCore.Mvc;
 
-namespace Badger;
+namespace Badger.Middleware;
 
 public class AuthMittelware : IMiddleware
 {
@@ -16,19 +16,23 @@ public class AuthMittelware : IMiddleware
     {
         string? user_id = null;
         bool erg = context.Request.Cookies.TryGetValue("Authorization", out user_id);
+
+        if (context.Request.Path == "/api/v1/user/login" || context.Request.Path == "/api/v1/user/register" || context.Request.Path == "/swagger/v1/swagger.json")
+        {
+            Console.WriteLine($"Public Path Accessed: {context.Request.Path}");
+            await next(context);
+            return;
+        }
+
         if (erg == false || user_id == null)
         {
-            if (context.Request.Path == "/api/v1/user/login" || context.Request.Path == "/api/v1/user/register" || context.Request.Path == "/swagger/v1/swagger.json")
-            {
-                Console.WriteLine($"Public Path Accessed: {context.Request.Path}");
-                await next(context);
-                return;
-            }
+
             Console.WriteLine($"Non Public Path Accessed: {context.Request.Path}");
 
             Console.WriteLine("Cant authenticate User");
             await context.Response.WriteAsync("NO Authorize");
             return;
+
         }
         else
         {
