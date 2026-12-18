@@ -6,6 +6,5 @@ namespace Badger;
 [Table("pictures")]
 public class PictureEntity : IOrmObject
 {
-    public required int Id { get; set; }
     [MaxLength(50), NotNull] public required string StorageLocation { get; set; }
 }

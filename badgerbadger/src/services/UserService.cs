@@ -1,5 +1,6 @@
 
 using Badger;
+using Microsoft.AspNetCore.Mvc;
 using Org.BouncyCastle.Ocsp;
 
 public class UserService
@@ -7,10 +8,14 @@ public class UserService
     private UserRepository userRepository;
     private VerySecure verySecure;
     public UserRepository UserRepository => this.userRepository;
-    public UserService()
+    public UserService([FromServices] UserRepository repo,[FromServices] VerySecure verySecure)
     {
-        this.userRepository = new UserRepository();
-        verySecure = new();
+        this.userRepository = repo;
+        this.verySecure = verySecure;
+    }
+    public bool ContainsUser(UserEntity userEntity)
+    {
+        return userRepository.Query().Where(ur => ur.Email == userEntity.Email).SingleOrDefault() != null;
     }
     public async Task<UserResponse?> GetUser(int? id)
     {
@@ -40,12 +45,9 @@ public class UserService
             Role = userEntity.Role
         };
     }
-    public async Task<UserResponse?> CreateUser(UserRegistrationRequest request)
+    public async Task<UserResponse> CreateUser(UserRegistrationRequest request)
     {
-        if (await userRepository.Contains(request.Email))
-        {
-            return null;
-        }
+        
         var user = userRepository.CreateAsync(
             Name: request.Name,
             Password: verySecure.HashPassword(request.Email, request.Password),
@@ -53,7 +55,12 @@ public class UserService
             role: request.Role,
             department: request.DepartmentId
             );
-        return await GetUser(user.Id);
+        var newuser = await GetUser(user.Id);
+        if(newuser == null)
+        {
+            throw new Exception("User konnte nicht erstellt werden");
+        } 
+        return newuser;
     }
     public async Task<UserResponse> UpdateUser(UserUpdateRequest request, int id)
     {

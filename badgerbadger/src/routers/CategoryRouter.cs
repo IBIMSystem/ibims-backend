@@ -10,7 +10,7 @@ namespace Badger;
 public class CategoryRouter : ControllerBase
 {
     private CategoryService CategoryService;
-    public CategoryRouter([FromKeyedServices("categoryservice")] CategoryService service)
+    public CategoryRouter([FromServices] CategoryService service)
     {
         this.CategoryService = service;
     }

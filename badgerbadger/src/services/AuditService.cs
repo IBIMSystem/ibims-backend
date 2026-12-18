@@ -1,12 +1,14 @@
 
+using Microsoft.AspNetCore.Mvc;
+
 namespace Badger;
 public class AuditService
 {
     private AuditRepo auditRepo;
 
-    public AuditService()
+    public AuditService([FromServices] AuditRepo repo)
     {
-        auditRepo = new();
+        auditRepo = repo;
     }
 
     public static AuditResponse MapAuditToResponse(AuditEntity audit)

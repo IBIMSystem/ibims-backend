@@ -1,4 +1,6 @@
 
+using Microsoft.AspNetCore.Mvc;
+
 namespace Badger;
 
 public class CategoryService
@@ -6,9 +8,9 @@ public class CategoryService
     private CategoryRepo repo;
     public CategoryRepo CategoryRepo => repo;
 
-    public CategoryService()
+    public CategoryService([FromServices] CategoryRepo repo)
     {
-        repo = new();
+        this.repo = repo;
     }
     public CategoryResponse MapCategoryToResponse(CategoryEntity category)
     {

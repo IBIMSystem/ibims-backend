@@ -8,7 +8,6 @@ namespace Badger;
 [Table("audits")]
 public class AuditEntity : IOrmObject
 {
-    public int Id { get; set; }
     public required DateTime Timestamp { get; set; }
     [NotNull]
     public required RequestAction Action { get; set; }

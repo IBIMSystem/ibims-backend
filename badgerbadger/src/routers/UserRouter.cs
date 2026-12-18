@@ -10,7 +10,7 @@ public class UserRouter : ControllerBase
 {
     private VerySecure VerySecure;
     private UserService UserService;
-    public UserRouter([FromKeyedServices("secureservice")] VerySecure verySecure, [FromKeyedServices("userservice")] UserService userService)
+    public UserRouter([FromServices] VerySecure verySecure, [FromServices] UserService userService)
     {
         this.UserService = userService;
         this.VerySecure = verySecure;
@@ -65,17 +65,28 @@ public class UserRouter : ControllerBase
         return Forbid();
     }
 
-    [HttpPost]
     [Route("/register")]
     [DefaultStatusCode(201)]
+    [HttpPost]
     async public Task<IActionResult> Register(UserRegistrationRequest request)
     {
-        var user = await UserService.CreateUser(request);
-        if(user != null)
+        if (await UserService.UserRepository.Contains(request.Email))
         {
-            return Created($"/api/v1/{user.Id}",user);
+            Console.WriteLine($"User existiert bereits {request.Email}");
+            return Forbid("User existiert bereits");
         }
-        return Forbid();
+        var user = await UserService.CreateUser(request);
+        if (user != null)
+        {
+            return Created($"/api/v1/{user.Id}", user);
+        }
+        else
+        {
+            throw new Exception("Error could not create user");
+            Console.WriteLine("Error could not create user");
+            return Forbid("Error could not create user");
+        }
+
     }
 
     [HttpPatch]
@@ -91,7 +102,7 @@ public class UserRouter : ControllerBase
             return null;
         }
 
-        return await UserService.UpdateUser(updateRequest,int.Parse(sub));
+        return await UserService.UpdateUser(updateRequest, int.Parse(sub));
     }
 
     [HttpDelete]

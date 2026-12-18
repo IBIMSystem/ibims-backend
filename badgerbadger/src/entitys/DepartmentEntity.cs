@@ -9,7 +9,5 @@ namespace Badger;
 [Index(nameof(Name), IsUnique = true)]
 public class DepartmentEntity : IOrmObject
 {
-    [Key]
-    public int Id { get; set; }
     [MaxLength(50), NotNull, Required] public required string Name { get; set; }
 }

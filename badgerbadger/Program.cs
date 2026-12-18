@@ -1,11 +1,8 @@
 using Badger;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 [assembly: ApiController]
-
-
-
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +10,7 @@ builder.Services.AddControllersWithViews();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -25,32 +23,45 @@ builder.Services.AddAuthentication(options =>
 })
 .AddCookie();
 
-
-
-var db = new MockDb();
-
-db.Database.EnsureCreated();
-var userservice = new UserService();
-var secure = new VerySecure();
-
-builder.Services.AddKeyedSingleton<UserService>("userservice",userservice);
-builder.Services.AddKeyedSingleton<CategoryService>("categoryservice",new CategoryService());
-builder.Services.AddKeyedSingleton<VerySecure>("secureservice",secure);
-builder.Services.AddTransient<Badger.AuthMittelware>();
-
-var UserEntity = new UserEntity()
+if (builder.Environment.IsEnvironment("Testing"))
 {
-  Email="test@mail.com",
-  Name="testname",
-  PW_Hash=secure.HashPassword("testname","Passwort"),
-  Role=Role.User
-};
-
-if (! await userservice.UserRepository.Contains(UserEntity.Email))
-{
-    Console.WriteLine("Test user Does not exist!");
-    await userservice.UserRepository.CreateAsync(UserEntity);
+    Console.WriteLine("Using In Memory db for testing");
+    builder.Services.AddDbContextFactory<MockDb>(options =>
+    {
+        options.UseInMemoryDatabase("Data Source=:Memory");
+    });
 }
+else
+{
+    Console.WriteLine($"Using Sqlite db");
+    builder.Services.AddDbContextFactory<MockDb>(options =>
+    {
+        options.UseSqlite(MockDb.DbPath);
+    });
+}
+
+
+
+
+//builder.Services.AddScoped<MockDb>();
+
+builder.Services.AddScoped<CategoryRepo>();
+builder.Services.AddScoped<CategoryService>();
+
+builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<UserService>();
+
+builder.Services.AddScoped<AuditRepo>();
+builder.Services.AddScoped<AuditService>();
+
+builder.Services.AddScoped<DepartmentRepo>();
+
+
+builder.Services.AddScoped<VerySecure>();
+builder.Services.AddTransient<AuthMittelware>();
+builder.Services.AddTransient<ErrorMiddleware>();
+
+
 
 
 
@@ -61,6 +72,13 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+if (!builder.Environment.IsEnvironment("Testing"))
+{
+    var db = app.Services.GetRequiredService<MockDb>();
+    db.Database.Migrate();
+
+}
+
 
 
 
@@ -72,6 +90,10 @@ if (app.Environment.IsDevelopment())
 
 
 app.MapControllers();
+app.UseWhen(context => true, appbuilder =>
+{
+    appbuilder.UseMiddleware<ErrorMiddleware>();
+});
 app.UseWhen(context => context.Request.Path.StartsWithSegments("/api"), appbuilder =>
 {
     appbuilder.UseMiddleware<AuthMittelware>();

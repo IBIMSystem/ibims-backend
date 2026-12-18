@@ -1,11 +1,13 @@
 
+using Microsoft.AspNetCore.Mvc;
+
 namespace Badger;
 
 public class AuthMittelware : IMiddleware
 {
     private UserService UserService;
     private VerySecure verySecure;
-    public AuthMittelware([FromKeyedServices("secureservice")] VerySecure verySecure, [FromKeyedServices("userservice")] UserService userService)
+    public AuthMittelware([FromServices] VerySecure verySecure, [FromServices] UserService userService)
     {
         this.UserService = userService;
         this.verySecure = verySecure;
@@ -16,11 +18,14 @@ public class AuthMittelware : IMiddleware
         bool erg = context.Request.Cookies.TryGetValue("Authorization", out user_id);
         if (erg == false || user_id == null)
         {
-            if(context.Request.Path == "/api/v1/user/login")
+            if (context.Request.Path == "/api/v1/user/login" || context.Request.Path == "/api/v1/user/register")
             {
+                Console.WriteLine($"Public Path Accessed: {context.Request.Path}");
                 await next(context);
                 return;
             }
+            Console.WriteLine($"Non Public Path Accessed: {context.Request.Path}");
+
             Console.WriteLine("Cant authenticate User");
             await context.Response.WriteAsync("NO Authorize");
             return;
@@ -28,7 +33,7 @@ public class AuthMittelware : IMiddleware
         else
         {
             Console.WriteLine("Authenticated User in Middleware");
-            
+
             await next(context);
             return;
         }

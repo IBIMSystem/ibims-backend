@@ -1,32 +1,25 @@
 using Badger;
+using Microsoft.AspNetCore.Mvc;
 namespace test;
 
 [TestClass]
-public class TestUserService
+public class TestUserService : TestBase
 {
-
     
-
     [TestMethod]
     public async Task TestUserCreation()
     {
-        using (var db = new MockDb())
-        {
-            DepartmentEntity department = new DepartmentEntity() { Id = 0, Name = "Testname" };
-            db.Add(department);
-
-
-            var service = new UserRepository();
+        using (var db =GetDb())
+        {            
+            var service = UserRepository;
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
-                DepartmentId = 0,
                 Name = "Steveee",
                 PW_Hash = "Very Secure",
                 Role = Role.User
             });
 
-            Assert.AreEqual(0, user.DepartmentId);
             Assert.AreEqual("Steveee", user.Name);
             Assert.AreEqual("test@email.com", user.Email);
             Assert.AreEqual("Very Secure", user.PW_Hash);
@@ -37,17 +30,12 @@ public class TestUserService
     [TestMethod]
     public async Task TestUserUpdate()
     {
-        using (var db = new MockDb())
+        using (var db = GetDb())
         {
-            DepartmentEntity department = new DepartmentEntity() { Id = 0, Name = "Testname" };
-            db.Add(department);
-
-
-            var service = new UserRepository();
+            var service = UserRepository;
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
-                DepartmentId = 0,
                 Name = "Steveee",
                 PW_Hash = "Very Secure",
                 Role = Role.User
@@ -55,7 +43,6 @@ public class TestUserService
             user.Name = "Benderriss";
             await service.UpdateAsync(user);
 
-            Assert.AreEqual(0, user.DepartmentId);
             Assert.AreEqual("Benderriss", user.Name);
             Assert.AreEqual("test@email.com", user.Email);
             Assert.AreEqual("Very Secure", user.PW_Hash);
@@ -66,18 +53,12 @@ public class TestUserService
     [TestMethod]
     public async Task TestUserDelete()
     {
-        using (var db = new MockDb())
+        using (var db =GetDb())
         {
-            DepartmentEntity department = new DepartmentEntity() { Id = 0, Name = "Testname" };
-            db.Add(department);
-            await db.SaveChangesAsync();
-
-
-            var service = new UserRepository();
+            var service = UserRepository;
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
-                DepartmentId = 0,
                 Name = "Steveee",
                 PW_Hash = "Very Secure",
                 Role = Role.User
@@ -95,18 +76,12 @@ public class TestUserService
     [TestMethod]
     public async Task TestUserGet()
     {
-        using (var db = new MockDb())
+        using (var db =GetDb())
         {
-            DepartmentEntity department = new DepartmentEntity() { Id = 0, Name = "Testname" };
-            db.Add(department);
-            await db.SaveChangesAsync();
-
-
-            var service = new UserRepository();
+            var service = UserRepository;
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
-                DepartmentId = 0,
                 Name = "Steveee",
                 PW_Hash = "Very Secure",
                 Role = Role.User
@@ -121,18 +96,13 @@ public class TestUserService
     [TestMethod]
     public async Task TestCreateUserMissingMail()
     {
-        using (var db = new MockDb())
+        using (var db = GetDb())
         {
-            DepartmentEntity department = new DepartmentEntity() { Id = 0, Name = "Testname" };
-            db.Add(department);
-            await db.SaveChangesAsync();
 
-
-            var service = new UserRepository();
+            var service = UserRepository;
             var user = await service.CreateAsync(new UserEntity()
             {
                 Email = "test@email.com",
-                DepartmentId = 0,
                 Name = "Steveee",
                 PW_Hash = "Very Secure",
                 Role = Role.User

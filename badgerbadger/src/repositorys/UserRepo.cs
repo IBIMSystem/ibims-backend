@@ -2,14 +2,15 @@
 
 using Microsoft.EntityFrameworkCore;
 using Badger;
+using Microsoft.AspNetCore.Mvc;
 
 public class UserRepository : IRepository<UserEntity>
 {
-    public UserRepository() : base()
+    public UserRepository([FromServices] MockDb db) : base(db)
     {
     }
 
-    public async Task<UserEntity> CreateAsync(string Name, string Email, string Password, Role role, int department)
+    public async Task<UserEntity> CreateAsync(string Name, string Email, string Password, Role role, int? department)
     {
         var user = new UserEntity()
         {
@@ -24,6 +25,12 @@ public class UserRepository : IRepository<UserEntity>
     public async virtual Task<bool> Contains(string Email)
     {
         return await Query().SingleOrDefaultAsync(u => u.Email == Email) != null;
+    }
+    public UserEntity CreateUser(UserEntity userEntity)
+    {
+        db.Add(userEntity);
+        db.SaveChanges();
+        return userEntity;
     }
     public async Task<UserEntity?> GetUserByMailAsync(string Email)
     {

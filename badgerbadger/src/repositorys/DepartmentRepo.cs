@@ -1,12 +1,13 @@
 
 
 
-using Badger;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+namespace Badger;
 
 public class DepartmentRepo : IRepository<DepartmentEntity>
 {
-    public DepartmentRepo() : base()
+    public DepartmentRepo([FromServices] MockDb db) : base(db)
     {
         
     }
@@ -21,7 +22,7 @@ public class DepartmentRepo : IRepository<DepartmentEntity>
     }
     public async override Task<DepartmentEntity> CreateAsync(DepartmentEntity obj)
     {
-        using var db = new MockDb();
+        
         db.Add(obj);
         await db.SaveChangesAsync();
         return obj;
@@ -30,7 +31,7 @@ public class DepartmentRepo : IRepository<DepartmentEntity>
 
     public async override Task<bool> DeleteAsync(int id)
     {
-        using var db = new MockDb();
+        
         var depart = await db.Departments.SingleOrDefaultAsync(
             d => d.Id == id
         );
@@ -44,7 +45,7 @@ public class DepartmentRepo : IRepository<DepartmentEntity>
 
     public async override Task<DepartmentEntity?> GetAsync(int id)
     {
-        using var db = new MockDb();
+        
         var depart = await db.Departments.SingleOrDefaultAsync(
             d => d.Id == id
         );

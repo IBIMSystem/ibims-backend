@@ -7,7 +7,6 @@ using System.Diagnostics.CodeAnalysis;
 [Table("sessions")]
 public class SessionEntity : IOrmObject
 {
-    public int Id { get; set; }
     [MaxLength(64), NotNull] public required string SessionToken { get; set; }
     [NotNull] public required DateTime LoginTimestamp { get; set; }
     public required DateTime LogoutTimestamp { get; set; }

@@ -1,4 +1,5 @@
 
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 
@@ -8,9 +9,9 @@ public abstract class IRepository<TEntity> where TEntity : IOrmObject
 {
 
     protected MockDb db;
-    public IRepository()
+    public IRepository([FromServices] MockDb db)
     {
-        this.db = DataBaseFactory.GetMockDb();
+        this.db = db;
     }
 
     public async virtual Task<TEntity> CreateAsync(TEntity obj)

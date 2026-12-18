@@ -1,7 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 namespace Badger;
-public class MockDb : DbContext
+public class MockDb : DbContext 
 {
     public DbSet<AuditEntity> Audits { get; set; }
     public DbSet<CategoryEntity> Categories { get; set; }
@@ -14,20 +14,14 @@ public class MockDb : DbContext
     public DbSet<UserEntity> Users { get; set; }
 
 
-    public string DbPath { get; }
+    public static string DbPath => System.IO.Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"test.db");
 
-    public MockDb()
-    {
-        var folder = Environment.SpecialFolder.LocalApplicationData;
-        var path = Environment.GetFolderPath(folder);
-        DbPath = System.IO.Path.Join(path, "test.db");
-        Console.WriteLine($"Database ist unter: {DbPath}");
-    }
+    //public static string DbPath => "Memory";
+    
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    public MockDb(DbContextOptions options) : base(options)
     {
-        optionsBuilder.UseSqlite($"Data Source={DbPath}");
-        base.OnConfiguring(optionsBuilder);
         
     }
+
 }

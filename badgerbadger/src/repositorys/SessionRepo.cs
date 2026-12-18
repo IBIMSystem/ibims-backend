@@ -1,10 +1,11 @@
 
 
 using Badger;
+using Microsoft.AspNetCore.Mvc;
 
 public class SessionRepo : IRepository<SessionEntity>
 {
-    public SessionRepo() : base()
+    public SessionRepo([FromServices] MockDb db) : base(db)
     {
         
     }
